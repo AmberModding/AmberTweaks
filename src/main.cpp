@@ -8,7 +8,7 @@ const ArkModAPI* api;
 
 namespace {
 
-Tweak* const kTweaks[] = {&gSubmitThread};
+Tweak* const kTweaks[] = {&gFastMemory, &gSubmitThread, &gDrawThread};
 
 constexpr size_t kCount = sizeof kTweaks / sizeof *kTweaks;
 bool gInstalled[kCount];

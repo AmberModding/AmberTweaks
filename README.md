@@ -10,7 +10,9 @@ Tweaks are on by default and can be switched in MODS → Amber Tweaks or in `Ark
 
 | Key | Description |
 |---|---|
+| `fast_memory` | Memory allocations without a lock shared by all threads; arrays grow in place |
 | `submit_thread` | Hands finished frames to the graphics driver on a separate thread |
+| `draw_thread` | Makes the driver calls of every drawn object on that thread too (needs `submit_thread`) |
 
 ## Building
 

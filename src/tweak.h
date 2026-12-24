@@ -13,7 +13,9 @@ struct Tweak {
     bool inGame = false;  // turned on once a map is open
 };
 
+extern Tweak gFastMemory;
 extern Tweak gSubmitThread;
+extern Tweak gDrawThread;
 
 template <class T>
 T Symbol(const char* name) { return reinterpret_cast<T>(api->find_symbol(name)); }

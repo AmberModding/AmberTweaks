@@ -1,7 +1,7 @@
 {
   "id": "ambertweaks",
   "name": "Amber Tweaks",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Performance patches. Gameplay stays the same.",
   "authors": ["AmberModding"],
   "loader": ">=1.2",
