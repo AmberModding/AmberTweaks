@@ -16,6 +16,13 @@ struct Tweak {
 extern Tweak gFastMemory;
 extern Tweak gSubmitThread;
 extern Tweak gDrawThread;
+extern Tweak gFastWake;
+extern Tweak gHiddenAnimation;
+extern Tweak gFastUi;
+extern Tweak gShadowCache;
+
+// The sun casts shadows now: which way, and how far from the player they are drawn.
+bool SunShadows(float (&direction)[3], float& distance);
 
 template <class T>
 T Symbol(const char* name) { return reinterpret_cast<T>(api->find_symbol(name)); }

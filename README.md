@@ -13,6 +13,10 @@ Tweaks are on by default and can be switched in MODS → Amber Tweaks or in `Ark
 | `fast_memory` | Memory allocations without a lock shared by all threads; arrays grow in place |
 | `submit_thread` | Hands finished frames to the graphics driver on a separate thread |
 | `draw_thread` | Makes the driver calls of every drawn object on that thread too (needs `submit_thread`) |
+| `fast_wake` | Work is handed to the other cores (animation, particles) without needless thread wake-ups |
+| `hidden_animation` | Creatures fully covered by the ground or a rock are not animated until they or their shadow can be seen |
+| `fast_ui` | Positions of interface elements are collected only when something needs them |
+| `shadow_cache` | Far shadows are drawn again only when they have changed noticeably, not every frame |
 
 ## Building
 
