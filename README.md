@@ -31,6 +31,13 @@ Tweaks are on by default and can be switched in MODS → Amber Tweaks or in `Ark
 | `shadow_gather` | The shadow filter reads four texture samples instead of nine, with the same result (after a restart) |
 | `half_precision` | Lets the graphics chip use half precision for colours and lighting of materials (after a restart) |
 | `solid_creatures` | Creatures without transparent places are drawn without the cut-out of transparent pixels (after a restart) |
+| `map_select` | With map mods installed, single player asks for the map, and "Manage save data" shows the slots of each map |
+
+## Map pictures
+
+A map mod shows its own picture in the map menu by shipping it as `maps/<Name>.png` or `maps/<Name>.jpg` next to `mod.json`, where `<Name>` comes from the map file `M_<Name>.umap`.
+
+Use 16:9, ideally 1024×576; other shapes are cropped around the middle. The limit is 2048×2048.
 
 ## Building
 

@@ -34,6 +34,7 @@ extern Tweak gStaticBatches;
 extern Tweak gShadowGather;
 extern Tweak gHalfPrecision;
 extern Tweak gSolidCreatures;
+extern Tweak gMapSelect;
 
 // How many frames of the game the creature that is being computed makes in one go.
 extern int gMergedFrames;

@@ -31,7 +31,7 @@ jobs:
       - name: Package
         run: |
           mkdir -p dist/ambertweaks/lib/arm64
-          cp -r mod.json icon.png lang LICENSE dist/ambertweaks/
+          cp -r mod.json icon.png lang maps LICENSE dist/ambertweaks/
           cp build/libambertweaks.so dist/ambertweaks/lib/arm64/
           (cd dist && zip -r AmberTweaks.zip ambertweaks)
       - uses: actions/upload-artifact@v4
