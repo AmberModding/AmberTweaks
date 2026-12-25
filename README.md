@@ -6,7 +6,7 @@ Requires [AmberCore](https://github.com/AmberModding/AmberCore) 1.2 or newer.
 
 ## Settings
 
-Tweaks are on by default and can be switched in MODS → Amber Tweaks or in `ArkMods/ambertweaks/config.ini`, without a restart.
+Tweaks are on by default and can be switched in MODS → Amber Tweaks or in `ArkMods/ambertweaks/config.ini`, without a restart unless noted.
 
 | Key | Description |
 |---|---|
@@ -17,6 +17,15 @@ Tweaks are on by default and can be switched in MODS → Amber Tweaks or in `Ark
 | `hidden_animation` | Creatures fully covered by the ground or a rock are not animated until they or their shadow can be seen |
 | `fast_ui` | Positions of interface elements are collected only when something needs them |
 | `shadow_cache` | Far shadows are drawn again only when they have changed noticeably, not every frame |
+| `audio_mixer` | Sound goes through the mixer of the engine: 32 sounds at once instead of 12, with direction and pitch. Switches in the main menu |
+| `keep_effects` | Screen effects stay in memory instead of being loaded again and again during play |
+| `foliage_draws` | Plants of one kind are set up for drawing once, not again for every group of them |
+| `pipeline_cache` | Compiled shaders are kept between starts, so new things on screen cause fewer hitches |
+| `smooth_cleanup` | Unused objects are deleted bit by bit, not all in one frame when a part of the map goes away |
+| `hidden_objects` | Objects completely behind the ground or large rocks are not drawn |
+| `static_batches` | Equal walls, floors and rocks near each other are drawn together |
+| `shadow_gather` | The shadow filter reads four texture samples instead of nine, with the same result (after a restart) |
+| `half_precision` | Lets the graphics chip use half precision for colours and lighting of materials (after a restart) |
 
 ## Building
 

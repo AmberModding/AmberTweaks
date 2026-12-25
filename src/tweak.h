@@ -20,6 +20,15 @@ extern Tweak gFastWake;
 extern Tweak gHiddenAnimation;
 extern Tweak gFastUi;
 extern Tweak gShadowCache;
+extern Tweak gAudioMixer;
+extern Tweak gKeepEffects;
+extern Tweak gFoliageDraws;
+extern Tweak gPipelineCache;
+extern Tweak gSmoothCleanup;
+extern Tweak gHiddenObjects;
+extern Tweak gStaticBatches;
+extern Tweak gShadowGather;
+extern Tweak gHalfPrecision;
 
 // The sun casts shadows now: which way, and how far from the player they are drawn.
 bool SunShadows(float (&direction)[3], float& distance);
