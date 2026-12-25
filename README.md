@@ -15,6 +15,10 @@ Tweaks are on by default and can be switched in MODS → Amber Tweaks or in `Ark
 | `draw_thread` | Makes the driver calls of every drawn object on that thread too (needs `submit_thread`) |
 | `fast_wake` | Work is handed to the other cores (animation, particles) without needless thread wake-ups |
 | `hidden_animation` | Creatures fully covered by the ground or a rock are not animated until they or their shadow can be seen |
+| `far_movement` | Movement of creatures farther than 50 m is computed at fixed times, not more often the faster the game runs |
+| `creature_rate` | Creatures farther than 10 m are computed about 30 times a second at any frame rate, with smooth movement in between; no effect at 30 FPS |
+| `creature_bounds` | The size of an animated creature is measured on the other cores, together with its pose |
+| `effect_zones` | Zones with their own colours and light that are too far away to matter are skipped without an exact check |
 | `fast_ui` | Positions of interface elements are collected only when something needs them |
 | `shadow_cache` | Far shadows are drawn again only when they have changed noticeably, not every frame |
 | `audio_mixer` | Sound goes through the mixer of the engine: 32 sounds at once instead of 12, with direction and pitch. Switches in the main menu |
@@ -26,6 +30,7 @@ Tweaks are on by default and can be switched in MODS → Amber Tweaks or in `Ark
 | `static_batches` | Equal walls, floors and rocks near each other are drawn together |
 | `shadow_gather` | The shadow filter reads four texture samples instead of nine, with the same result (after a restart) |
 | `half_precision` | Lets the graphics chip use half precision for colours and lighting of materials (after a restart) |
+| `solid_creatures` | Creatures without transparent places are drawn without the cut-out of transparent pixels (after a restart) |
 
 ## Building
 

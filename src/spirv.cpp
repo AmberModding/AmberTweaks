@@ -15,16 +15,16 @@ enum Op : uint32_t {
     kName = 5, kExtInst = 12, kEntryPoint = 15, kTypeInt = 21, kTypeFloat = 22, kTypeVector = 23, kTypeImage = 25, kTypeSampledImage = 27,
     kTypePointer = 32, kConstant = 43, kConstantComposite = 44, kFunction = 54, kFunctionEnd = 56, kVariable = 59, kLoad = 61, kStore = 62,
     kAccessChain = 65, kDecorate = 71, kMemberDecorate = 72, kVectorShuffle = 79, kCompositeConstruct = 80, kCompositeExtract = 81,
-    kCompositeInsert = 82, kCopyObject = 83, kSampleImplicit = 87, kSampleExplicit = 88, kGather = 96, kFNegate = 127, kFAdd = 129, kFSub = 131,
-    kFMul = 133, kFDiv = 136, kVectorTimesScalar = 142, kDot = 148, kSelect = 169, kFOrdEqual = 180, kFUnordGreaterEqual = 191, kPhi = 245,
-    kLoopMerge = 246, kSelectionMerge = 247, kLabel = 248, kUnreachable = 255,
+    kCompositeInsert = 82, kCopyObject = 83, kSampleImplicit = 87, kSampleExplicit = 88, kImageFetch = 95, kGather = 96, kFNegate = 127, kFAdd = 129, kFSub = 131,
+    kFMul = 133, kFDiv = 136, kVectorTimesScalar = 142, kDot = 148, kSelect = 169, kFOrdEqual = 180, kFOrdLessThan = 184, kFUnordGreaterEqual = 191, kPhi = 245,
+    kLoopMerge = 246, kSelectionMerge = 247, kLabel = 248, kBranch = 249, kBranchConditional = 250, kKill = 252, kUnreachable = 255,
 };
 enum Ext : uint32_t {
     kFAbs = 4, kFSign = 6, kFloor = 8, kFract = 10, kSin = 13, kCos = 14, kPow = 26, kExp = 27, kLog = 28, kExp2 = 29, kLog2 = 30, kSqrt = 31,
     kInverseSqrt = 32, kFMin = 37, kFMax = 40, kFClamp = 43, kFMix = 46, kStep = 48, kSmoothStep = 49, kFma = 50, kLength = 66, kCross = 68, kNormalize = 69,
     kReflect = 71, kNMin = 79, kNMax = 80, kNClamp = 81,
 };
-constexpr uint32_t kFragment = 4, kLodOperand = 2, kRelaxedPrecision = 0, kCube = 3;
+constexpr uint32_t kFragment = 4, kLodOperand = 2, kRelaxedPrecision = 0, kBinding = 33, kDescriptorSet = 34, kCube = 3;
 constexpr uint32_t kUniformConstant = 0, kInput = 1, kUniform = 2, kPrivate = 6, kFunctionStorage = 7, kPushConstant = 9;
 
 struct Instruction {
@@ -478,4 +478,50 @@ bool RelaxColors(Words& code) {
     if (marks.empty()) return false;
     code.insert(code.begin() + s.decorations, marks.begin(), marks.end());
     return true;
+}
+
+// if (texture.a - limit < 0) discard;
+bool KeepPixels(Words& code, Slot& alpha) {
+    Shader s;
+    if (!Parse(code, s)) return false;
+    const Instruction *kill = nullptr, *branch = nullptr, *merge = nullptr;
+    uint32_t block = 0;
+    for (size_t i = s.body; i < s.all.size(); ++i) {
+        if (s.all[i].op != kKill) continue;
+        if (kill || i < 3 || s.all[i - 1].op != kLabel || s.all[i - 2].op != kBranchConditional || s.all[i - 3].op != kSelectionMerge) return false;
+        kill = &s.all[i];
+        block = s.all[i - 1].w[1];
+        branch = &s.all[i - 2];
+        merge = &s.all[i - 3];
+    }
+    if (!kill || branch->w[2] != block || branch->w[3] != merge->w[1]) return false;
+    const uint32_t* less = s.Def(branch->w[1], kFOrdLessThan);
+    const uint32_t* zero = less ? s.Def(less[4], kConstant) : nullptr;
+    const uint32_t* sum = less ? s.Def(less[3], kFAdd) : nullptr;
+    if (!zero || !sum || Float(zero[3]) != 0) return false;
+    const uint32_t* value = s.Def(sum[3], kCompositeExtract);
+    const uint32_t* limit = s.Def(sum[4], kConstant);
+    if (!value || !limit || *value >> 16 != 5 || value[4] != 3 || !(1 + Float(limit[3]) >= 0)) return false;
+    const uint32_t* sample = s.Def(value[3], kSampleImplicit);
+    const uint32_t* texture = sample ? s.Def(sample[3], kLoad) : nullptr;
+    if (!texture) return false;
+    bool set = false, binding = false;
+    for (const Instruction& in : s.all) {
+        if (in.op != kDecorate || in.w[1] != texture[3]) continue;
+        if (in.w[2] == kDescriptorSet) alpha.set = in.w[3], set = true;
+        if (in.w[2] == kBinding) alpha.binding = in.w[3], binding = true;
+    }
+    if (!set || !binding) return false;
+    const size_t at = kill->w - code.data();
+    const uint32_t go[] = {2u << 16 | kBranch, merge->w[1]};
+    code[at] = go[0];
+    code.insert(code.begin() + at + 1, go[1]);
+    return true;
+}
+
+// The matrix of a bone is three texels of a buffer.
+bool ReadsBones(const Words& code) {
+    int reads = 0;
+    for (size_t i = kHeader; i < code.size() && code[i] >> 16; i += code[i] >> 16) reads += (code[i] & 0xffff) == kImageFetch;
+    return reads >= 3;
 }

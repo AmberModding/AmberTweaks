@@ -18,6 +18,10 @@ extern Tweak gSubmitThread;
 extern Tweak gDrawThread;
 extern Tweak gFastWake;
 extern Tweak gHiddenAnimation;
+extern Tweak gFarMovement;
+extern Tweak gCreatureRate;
+extern Tweak gCreatureBounds;
+extern Tweak gEffectZones;
 extern Tweak gFastUi;
 extern Tweak gShadowCache;
 extern Tweak gAudioMixer;
@@ -29,6 +33,10 @@ extern Tweak gHiddenObjects;
 extern Tweak gStaticBatches;
 extern Tweak gShadowGather;
 extern Tweak gHalfPrecision;
+extern Tweak gSolidCreatures;
+
+// How many frames of the game the creature that is being computed makes in one go.
+extern int gMergedFrames;
 
 // The sun casts shadows now: which way, and how far from the player they are drawn.
 bool SunShadows(float (&direction)[3], float& distance);

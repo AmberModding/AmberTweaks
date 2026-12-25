@@ -8,7 +8,7 @@ const ArkModAPI* api;
 
 namespace {
 
-Tweak* const kTweaks[] = {&gFastMemory, &gSubmitThread, &gDrawThread, &gFastWake, &gHiddenAnimation, &gFastUi, &gShadowCache, &gAudioMixer, &gKeepEffects, &gFoliageDraws, &gPipelineCache, &gSmoothCleanup, &gHiddenObjects, &gStaticBatches, &gShadowGather, &gHalfPrecision};
+Tweak* const kTweaks[] = {&gFastMemory, &gSubmitThread, &gDrawThread, &gFastWake, &gHiddenAnimation, &gFarMovement, &gCreatureRate, &gCreatureBounds, &gEffectZones, &gFastUi, &gShadowCache, &gAudioMixer, &gKeepEffects, &gFoliageDraws, &gPipelineCache, &gSmoothCleanup, &gHiddenObjects, &gStaticBatches, &gShadowGather, &gHalfPrecision, &gSolidCreatures};
 
 constexpr size_t kCount = sizeof kTweaks / sizeof *kTweaks;
 bool gInstalled[kCount];
